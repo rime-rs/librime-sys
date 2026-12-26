@@ -15,7 +15,7 @@ links = "rime"
 name = "librime_sys"
 
 [package.metadata.librime]
-# Upstream librime release these bindings and the default prebuilt assets target.
+# Upstream API baseline, not an upstream behavior or ABI compatibility guarantee.
 compatible-version = "1.19.0"
 
 [features]

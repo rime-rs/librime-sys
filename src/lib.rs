@@ -1,11 +1,33 @@
+//! Raw FFI bindings for the [maintainer's librime fork](https://github.com/kaitoulapin/librime).
+//!
+//! # Default SDK and upstream compatibility
+//!
+//! Automatic provisioning downloads the pinned fork release SDK or builds that
+//! same fork revision from source when a prebuilt archive is unavailable. The
+//! fork includes patches not submitted to upstream; its behavior may differ from
+//! official librime. The fork's requirements take precedence over upstream
+//! compatibility, which is not guaranteed.
+//!
+//! To use [official upstream librime](https://github.com/rime/librime), obtain or
+//! build a matching shared SDK and set `LIBRIME_SYS_SDK_DIR` to its installation
+//! prefix (or set both `LIBRIME_INCLUDE_DIR` and `LIBRIME_LIB_DIR`).
+//! Unset `LIBRIME_SYS_SOURCE_REF` and `LIBRIME_VERSION` first, and use
+//! `LIBRIME_SYS_LINK=shared`. These explicit paths bypass fork provisioning.
+//! Source mode and source refs alone still select the fork. See the
+//! [SDK selection guide](https://github.com/rime-rs/librime-sys#use-an-official-upstream-sdk)
+//! for commands, runtime requirements and compatibility limitations.
+//!
 #![allow(non_upper_case_globals)]
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]
 
 include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
 
-/// Upstream librime release this crate declares compatibility with, read from
+/// Declared upstream API baseline, read from
 /// `[package.metadata.librime] compatible-version` in `Cargo.toml`.
+///
+/// This is neither a guarantee of compatibility with upstream nor a report
+/// of the selected or loaded native SDK's version.
 pub const LIBRIME_COMPATIBLE_VERSION: &str = env!("LIBRIME_COMPATIBLE_VERSION");
 
 macro_rules! impl_rime_struct_default {

@@ -1,8 +1,17 @@
 # librime-sys-xbuild
 
-Rust FFI bindings for [librime](https://github.com/rime/librime). The default SDK is
-[kaitoulapin/librime 1.19.0-xbuild.3](https://github.com/kaitoulapin/librime/releases/tag/1.19.0-xbuild.3),
-based on upstream 1.19.0.
+Rust FFI bindings for [kaitoulapin/librime](https://github.com/kaitoulapin/librime),
+a fork of [upstream librime](https://github.com/rime/librime).
+
+> **Default SDK and compatibility policy:** This crate uses the maintainer's
+> fork, not the official upstream distribution. By default it downloads the
+> pinned [1.19.0-xbuild.3](https://github.com/kaitoulapin/librime/releases/tag/1.19.0-xbuild.3)
+> SDK where available, or builds that same fork revision from source. The
+> fork includes patches that have not been submitted to upstream, so engine
+> behavior may differ even when the upstream API baseline is the same.
+> Development prioritizes the fork's requirements; compatibility with upstream
+> librime is not a primary goal or a guarantee. To use an unmodified upstream
+> SDK, [supply it explicitly](#use-an-official-upstream-sdk).
 
 ## Cargo dependency
 
@@ -60,10 +69,69 @@ selected track, unset any explicit SDK or library directory overrides. The
 `separate-gears-lib` feature requires a split SDK; use source mode on Unix or
 provide such an SDK explicitly.
 
+### Use an official upstream SDK
+
+Obtain the native SDK from the
+[official librime releases](https://github.com/rime/librime/releases), or build
+and install the desired revision of [upstream librime](https://github.com/rime/librime)
+following its platform-specific instructions. Use a shared-library SDK matching
+Cargo's target architecture and ABI (including MSVC vs. GNU on Windows).
+The SDK must contain the matching `rime_api.h` and `rime_levers_api.h` headers,
+link library and runtime libraries.
+
+In PowerShell, point to the extracted or installed SDK prefix (the directory
+containing `include` and `lib`):
+
+```powershell
+Remove-Item Env:LIBRIME_SYS_SOURCE_REF -ErrorAction SilentlyContinue
+Remove-Item Env:LIBRIME_VERSION -ErrorAction SilentlyContinue
+$env:LIBRIME_SYS_LINK = "shared"
+$env:LIBRIME_SYS_SDK_DIR = "C:\path\to\upstream-librime\dist"
+cargo build --target-dir target/upstream
+```
+
+On Unix:
+
+```sh
+unset LIBRIME_SYS_SOURCE_REF LIBRIME_VERSION
+LIBRIME_SYS_LINK=shared LIBRIME_SYS_SDK_DIR=/path/to/upstream-librime \
+    cargo build --target-dir target/upstream
+```
+
+For system packages or other layouts, set both `LIBRIME_INCLUDE_DIR` and
+`LIBRIME_LIB_DIR` instead of `LIBRIME_SYS_SDK_DIR` (unset the SDK variable first).
+For example, on Unix these can point to `/usr/include` and the actual target
+library directory (such as `/usr/lib64` or a multiarch directory). On Windows,
+keep the matching runtime DLL in the SDK's `bin` or `lib` directory and make
+any additional runtime dependencies available to the application.
+
+Explicit SDK/include/library paths take precedence over automatic provisioning:
+no fork SDK is downloaded or built. Bindings are generated from the supplied
+headers. Use a separate Cargo target directory when switching SDKs to avoid
+mixing previously staged DLLs or build artifacts. Ensure the executable loads
+the same native library it was built against. To restore automatic fork
+provisioning, unset the explicit SDK/include/library overrides (including
+their legacy aliases), `LIBRIME_SYS_SOURCE_REF`, `LIBRIME_VERSION`,
+`LIBRIME_SYS_MODE` and `LIBRIME_SYS_LINK`.
+
+An upstream SDK is a user-selected, best-effort configuration. It must expose
+the API/ABI required by the crate and application; it may fail to compile,
+link or behave as expected if fork-specific functionality is required.
+`LIBRIME_COMPATIBLE_VERSION` identifies the declared upstream API baseline,
+not a verified compatibility promise or the version of the library actually
+loaded. Neither `LIBRIME_SYS_MODE=source` nor `LIBRIME_SYS_SOURCE_REF`
+switches the source repository to official upstream.
+
 ### Build a development source branch
 
 Leave `LIBRIME_SYS_SOURCE_REF` unset for the usual pinned Release workflow.
 Setting it selects source mode even if a matching prebuilt release exists.
+Refs are always resolved in the maintainer's fork. The `rabbit` branch contains
+fork-specific changes; `upstream-sync` is the fork's upstream-tracking branch
+with its Xmake build integration, intended to exclude Rabbit-specific patches.
+It is not an official upstream SDK. For an actual upstream distribution, use
+the explicit SDK override above.
+
 For example, in PowerShell:
 
 ```powershell
@@ -94,8 +162,8 @@ baseline, not the floating branch identity.
 
 Unset `LIBRIME_SYS_SOURCE_REF` to restore the default fixed release mode.
 Do not combine it with `LIBRIME_SYS_MODE=prebuilt`, `LIBRIME_SYS_SDK_DIR`,
-or explicit include/library directory overrides. Development revisions must
-remain compatible with the declared librime ABI.
+or explicit include/library directory overrides. Selected revisions must
+provide the API and ABI required by the Rust bindings and downstream application.
 
 ### Experimental static link (Linux GNU x64 and Windows MSVC x64)
 
