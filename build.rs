@@ -5,10 +5,10 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 const FORK_REPO: &str = "kaitoulapin/librime";
-const RELEASE_TAG: &str = "1.19.0-xbuild.3";
-const SOURCE_REV: &str = "02c84f3f0d7bd51fbb43db8d69944f3fb5e9aea0";
-// This release has no universal macOS archive. Auto mode builds the pinned source.
-const MACOS_UNIVERSAL_SHA256: Option<&str> = None;
+const RELEASE_TAG: &str = "1.19.0-xbuild.4";
+const SOURCE_REV: &str = "8d8a49ca22dad0d3443a0d35a16cb2a653aa1daf";
+const MACOS_UNIVERSAL_SHA256: Option<&str> =
+    Some("214858a58e98b0c393e787734b4027f41b18c34e4c741e30818f3de369e385b4");
 const USER_AGENT: &str = concat!(env!("CARGO_PKG_NAME"), "/", env!("CARGO_PKG_VERSION"));
 const MAX_DOWNLOAD_BYTES: u64 = 128 * 1024 * 1024;
 
@@ -516,22 +516,22 @@ fn asset_spec_for_target(target: &str) -> Option<AssetSpec> {
         "x86_64-pc-windows-msvc" => (
             "Windows-msvc-x64.7z",
             SevenZ,
-            "2962fb485c52d6bc45483476d2ddf8ee47556b3be73f9ea99df1c57a0e4a81b3",
+            "e3445b57cad2a1498f6cb1a9d48478b07443100b43f740b530d18d9f0903dc2d",
         ),
         "i686-pc-windows-msvc" => (
             "Windows-msvc-x86.7z",
             SevenZ,
-            "dde1b485facc4d5a39083c3b8f37339d84e0b233f7968c058dd0e03f2f6e96fe",
+            "1294a07e3fbff01b06eb594cf4c613cb175551496eed9a7fe3a682f79a3dd0c8",
         ),
         "aarch64-pc-windows-msvc" => (
             "Windows-msvc-arm64.7z",
             SevenZ,
-            "40ef60ee6c0fa626415f3f61f28b56734d16c5efe3ea54364511fb78d6619ea8",
+            "b338acb43ae573486df4e7057be6b3dd058d704733f81d832a7660172d220418",
         ),
         "x86_64-pc-windows-gnu" => (
             "Windows-mingw-x64.tar.bz2",
             TarBz2,
-            "21ee1b3b139e0c92abd6a82b11c4583673594ca75b019132d7092bec7ccf2ea2",
+            "90c4808b355e1c647d5e519784d9c83c4ea84a26c4a8d8f8de448d8c5b7d94f2",
         ),
         "x86_64-apple-darwin" | "aarch64-apple-darwin" => {
             ("macOS-universal.tar.zst", TarZst, MACOS_UNIVERSAL_SHA256?)

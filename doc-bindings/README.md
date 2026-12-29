@@ -1,9 +1,10 @@
 # docs.rs bindings snapshot
 
 This snapshot is for documentation only, on `x86_64-unknown-linux-gnu`.
-It represents librime `1.19.0-xbuild.3` at
-`02c84f3f0d7bd51fbb43db8d69944f3fb5e9aea0`, with bindgen 0.73.2 and libclang
-23.1.7. Normal builds still generate bindings from the SDK they link.
+It represents librime `1.19.0-xbuild.4` at
+`8d8a49ca22dad0d3443a0d35a16cb2a653aa1daf`, with bindgen 0.73.2 and libclang
+23.1.7. The public headers are unchanged from 1.19.0-xbuild.3; the
+previous snapshot is retained. Normal builds still generate bindings from the SDK they link.
 
 Regenerate it when updating the pinned native source or the bindgen settings.
 On x86_64 Linux, use the matching built SDK and the normal build script:

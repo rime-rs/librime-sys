@@ -5,7 +5,7 @@ a fork of [upstream librime](https://github.com/rime/librime).
 
 > **Default SDK and compatibility policy:** This crate uses the maintainer's
 > fork, not the official upstream distribution. By default it downloads the
-> pinned [1.19.0-xbuild.3](https://github.com/kaitoulapin/librime/releases/tag/1.19.0-xbuild.3)
+> pinned [1.19.0-xbuild.4](https://github.com/kaitoulapin/librime/releases/tag/1.19.0-xbuild.4)
 > SDK where available, or builds that same fork revision from source. The
 > fork includes patches that have not been submitted to upstream, so engine
 > behavior may differ even when the upstream API baseline is the same.
@@ -17,7 +17,7 @@ a fork of [upstream librime](https://github.com/rime/librime).
 
 ```toml
 [dependencies]
-librime-sys = { package = "librime-sys-xbuild", version = "=0.5.0-xbuild.7" }
+librime-sys = { package = "librime-sys-xbuild", version = "=0.5.0-xbuild.8" }
 ```
 
 The dependency is still imported as `librime_sys` in Rust.
@@ -30,11 +30,11 @@ The dependency is still imported as `librime_sys` in Rust.
 |---|---|
 | Windows MSVC x64, x86, ARM64 | Matching MSVC release archive |
 | Windows GNU x64 | MinGW x64 release archive |
-| macOS x64 or ARM64 | Build the pinned release tag with Xmake and Xcode |
+| macOS x64 or ARM64 | Universal macOS release archive |
 | Other targets, including Linux | Build the pinned release tag with Xmake, where supported |
 
 Downloads are checked against pinned SHA-256 digests. A failed download or checksum
-does not trigger a source build. Rust unpacks the 7z and tar.bz2 archives
+does not trigger a source build. Rust unpacks the 7z, tar.bz2 and tar.zst archives
 without an external extractor. The release and source
 caches are separate and are shared across Cargo profiles.
 
