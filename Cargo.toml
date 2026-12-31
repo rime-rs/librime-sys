@@ -1,6 +1,6 @@
 [package]
 name = "librime-sys-xbuild"
-version = "0.5.0-xbuild.8"
+version = "0.5.0-xbuild.9"
 edition = "2021"
 description = "Rust FFI bindings for librime with automatic native library provisioning"
 repository = "https://github.com/rime-rs/librime-sys"
@@ -16,7 +16,7 @@ name = "librime_sys"
 
 [package.metadata.librime]
 # Upstream API baseline, not an upstream behavior or ABI compatibility guarantee.
-compatible-version = "1.19.0"
+compatible-version = "1.19.2"
 
 [features]
 separate-gears-lib = []
