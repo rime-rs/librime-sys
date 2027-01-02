@@ -1,4 +1,4 @@
-//! Raw FFI bindings for the [maintainer's librime fork](https://github.com/kaitoulapin/librime).
+//! Raw FFI bindings for the [maintainer's librime fork](https://github.com/rime-rs/librime).
 //!
 //! # Default SDK and upstream compatibility
 //!

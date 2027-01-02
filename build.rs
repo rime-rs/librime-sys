@@ -4,7 +4,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-const FORK_REPO: &str = "kaitoulapin/librime";
+const SDK_REPO: &str = "rime-rs/librime";
 const RELEASE_TAG: &str = "1.19.2-xbuild.1";
 const SOURCE_REV: &str = "4b04c6e7071e978b95fd185f52256e3464ea051c";
 const MACOS_UNIVERSAL_SHA256: Option<&str> =
@@ -587,7 +587,7 @@ fn provision_prebuilt(out_dir: &Path, target: &str, spec: AssetSpec) -> Result<R
     }
 
     let name = format!("rime-{RELEASE_TAG}-{}", spec.suffix);
-    let url = format!("https://github.com/{FORK_REPO}/releases/download/{RELEASE_TAG}/{name}");
+    let url = format!("https://github.com/{SDK_REPO}/releases/download/{RELEASE_TAG}/{name}");
     println!("cargo:warning=librime-sys: downloading {name}");
     let bytes = http_get(&url, "application/octet-stream", MAX_DOWNLOAD_BYTES)?;
     let actual = sha256_hex(&bytes);
