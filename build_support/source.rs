@@ -1,7 +1,7 @@
 //! Build a pinned release or an explicitly selected immutable source revision.
 use super::{
     cache_base, lock_cache, resolved_from_dist, resolved_static_from_dist, Failure, Resolved,
-    FORK_REPO, RELEASE_TAG, SOURCE_REV,
+    RELEASE_TAG, SDK_REPO, SOURCE_REV,
 };
 use std::env;
 use std::path::Path;
@@ -119,13 +119,13 @@ pub(super) fn provision_source(
     } else {
         "shared"
     };
-    let url = format!("https://github.com/{FORK_REPO}.git");
+    let url = format!("https://github.com/{SDK_REPO}.git");
     let revision = match source_ref {
         Some(reference) => super::source_ref::resolve(&url, reference).map_err(Failure::fatal)?,
         None => SOURCE_REV.to_owned(),
     };
     let identity = if source_ref.is_some() {
-        format!("source-ref-v1\n{FORK_REPO}\n{revision}")
+        format!("source-ref-v1\n{SDK_REPO}\n{revision}")
     } else {
         // Preserve all existing caches for the default pinned release.
         format!("{RELEASE_TAG}\n{SOURCE_REV}")

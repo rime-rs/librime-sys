@@ -5,10 +5,10 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 const SDK_REPO: &str = "rime-rs/librime";
-const RELEASE_TAG: &str = "1.19.2-xbuild.1";
-const SOURCE_REV: &str = "4b04c6e7071e978b95fd185f52256e3464ea051c";
+const RELEASE_TAG: &str = "1.19.2.20270102";
+const SOURCE_REV: &str = "5de94e9384f08ae1920093ac6a1352111cadccd0";
 const MACOS_UNIVERSAL_SHA256: Option<&str> =
-    Some("95c8496287a28d206b93ad73566204d178b7545e6978a8a4b287a8b41e041ae1");
+    Some("253dec121521553925fac77c59be52dd330b3b0b442c5050ba5fa94cdfeac4a5");
 const USER_AGENT: &str = concat!(env!("CARGO_PKG_NAME"), "/", env!("CARGO_PKG_VERSION"));
 const MAX_DOWNLOAD_BYTES: u64 = 128 * 1024 * 1024;
 
@@ -516,22 +516,22 @@ fn asset_spec_for_target(target: &str) -> Option<AssetSpec> {
         "x86_64-pc-windows-msvc" => (
             "Windows-msvc-x64.7z",
             SevenZ,
-            "86ee137e5c6f8af7d623a978caadc147dab1f7e5d7e4b9a5819f80c20bfbbef7",
+            "d03102a39cb2b5642e5970193f1787830311cbbc10935e857a3acb380514c412",
         ),
         "i686-pc-windows-msvc" => (
             "Windows-msvc-x86.7z",
             SevenZ,
-            "230b5e51bdc72f528379830cf1b691aca27a8232dee7db3825f1294db480f4dd",
+            "053702b5e93270ee8403f23de2d04fd58ca21b18abad9e182b2987d1abbecc8a",
         ),
         "aarch64-pc-windows-msvc" => (
             "Windows-msvc-arm64.7z",
             SevenZ,
-            "34594f51d52bfa6fa841672d4978425934bc91f01483eeb543d8775388bd70e6",
+            "1caae48e221021d4e992bc04f167e34249865b0dee55b1c735277eaf1d0adba0",
         ),
         "x86_64-pc-windows-gnu" => (
             "Windows-mingw-x64.tar.bz2",
             TarBz2,
-            "0d37ef2b381cfe36c68bac4859710a0b32e8d35b5257e1dab117e2b424f8f700",
+            "c20f507fd259be59daa002d0ae01ea0a056af91a56d644acada0c49f8b31bde8",
         ),
         "x86_64-apple-darwin" | "aarch64-apple-darwin" => {
             ("macOS-universal.tar.zst", TarZst, MACOS_UNIVERSAL_SHA256?)

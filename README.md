@@ -5,7 +5,7 @@ a fork of [upstream librime](https://github.com/rime/librime).
 
 > **Default SDK and compatibility policy:** This crate uses the maintainer's
 > fork, not the official upstream distribution. By default it downloads the
-> pinned [1.19.2-xbuild.1](https://github.com/rime-rs/librime/releases/tag/1.19.2-xbuild.1)
+> pinned [1.19.2.20270102](https://github.com/rime-rs/librime/releases/tag/1.19.2.20270102)
 > SDK where available, or builds that same fork revision from source. The
 > fork includes patches that have not been submitted to upstream, so engine
 > behavior may differ even when the upstream API baseline is the same.
@@ -17,7 +17,7 @@ a fork of [upstream librime](https://github.com/rime/librime).
 
 ```toml
 [dependencies]
-librime-sys = { package = "librime-sys-xbuild", version = "=0.5.0-xbuild.9" }
+librime-sys = { package = "librime-sys-xbuild", version = "=0.5.0-xbuild.10" }
 ```
 
 The dependency is still imported as `librime_sys` in Rust.
@@ -44,7 +44,7 @@ Xmake 3.1.3 bundle for the build host. On Unix, if no bundle is available or
 it cannot run (e.g. newer glibc), it builds the official source archive using
 a host C compiler and GNU Make (`gmake` on FreeBSD). The librime build clones
 the pinned tag, confirms the exact Git commit, and installs a shared Release SDK
-with Lua, Octagram and Predict merged. The native profile is independent of
+with Lua, Octagram, Predict and JavaScript merged. The native profile is independent of
 Cargo's Debug/Release selection. By default Xmake's files stay in the Cargo cache;
 explicit XMAKE_GLOBALDIR and XMAKE_TMPDIR settings are honored. Non-native targets and Linux musl builds need
 a matching Xmake toolchain or a supplied SDK; Apple-to-Apple cross builds use
